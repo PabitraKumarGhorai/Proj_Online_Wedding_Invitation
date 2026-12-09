@@ -1,0 +1,2609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRO AND BRO – The Art of Memories | Client Login Portal</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================================
+           1. DESIGN SYSTEM – PREMIUM INDIAN FESTIVE LIGHT THEME
+           ========================================================== */
+
+        :root {
+            --color-background: #FAF7F0;
+            --color-background-soft: #F4EDE2;
+            --color-card: #FFFDF8;
+            --color-card-alt: #F8F1E7;
+
+            --color-gold-champagne: #B08B55;
+            --color-gold-bright: #D0AD76;
+            --color-gold-antique: #B89455;
+            --color-gold-dark: #927344;
+
+            --color-terracotta: #B97868;
+            --color-terracotta-light: #D6A69A;
+            --color-sage: #A8AA91;
+            --color-blush: #EBD9D2;
+
+            --color-text: #57463D;
+            --color-text-secondary: #806C5D;
+            --color-text-muted: #A39383;
+            --color-white: #FFFFFF;
+            --color-error: #C65F57;
+
+            --antique-gold: #B89455;
+
+            --grad-gold-foil: linear-gradient(
+                135deg,
+                #EAD9B8 0%,
+                #C9A66B 45%,
+                #E8D4A9 75%,
+                #B89455 100%
+            );
+
+            --grad-background: linear-gradient(
+                135deg,
+                #FAF7F0 0%,
+                #F5EEE3 50%,
+                #F8F1E7 100%
+            );
+
+            --grad-card: linear-gradient(
+                145deg,
+                #FFFDF9 0%,
+                #FAF5EB 100%
+            );
+
+            --grad-button: linear-gradient(
+                120deg,
+                #DCC49B 0%,
+                #C5A16A 45%,
+                #E4D0A8 100%
+            );
+
+            --font-cinzel: 'Cinzel', serif;
+            --font-cormorant: 'Cormorant Garamond', serif;
+            --font-script: 'Great Vibes', cursive;
+            --font-sans: 'DM Sans', sans-serif;
+
+            --shadow-card: 0 25px 65px rgba(91, 67, 48, 0.13);
+            --shadow-gold: 0 10px 35px rgba(176, 139, 85, 0.12);
+
+            --transition-smooth: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* ==========================================================
+           2. GLOBAL RESET
+           ========================================================== */
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            font-family: var(--font-sans);
+            background: var(--color-background);
+            color: var(--color-text);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        /* ==========================================================
+           3. MAIN PORTAL BACKGROUND
+           ========================================================== */
+
+        .portal-wrapper {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at 15% 15%,
+                    #F4E5D8 0%,
+                    transparent 38%
+                ),
+                radial-gradient(
+                    circle at 85% 75%,
+                    #EDE5D2 0%,
+                    transparent 40%
+                ),
+                linear-gradient(
+                    135deg,
+                    #FAF7F0,
+                    #F5EEE3
+                );
+        }
+
+        /* ==========================================================
+           4. TILTED PHOTOGRAPHY COLLAGE
+           ========================================================== */
+
+        .collage-background-container {
+            position: absolute;
+            top: -20%;
+            left: -12%;
+            width: 125vw;
+            height: 140vh;
+            transform: rotate(-4deg) scale(1.04);
+
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+
+            z-index: 1;
+            opacity: 0.32;
+        }
+
+        .collage-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            will-change: transform;
+        }
+
+        .collage-column:nth-child(1) {
+            animation: scrollUp 55s linear infinite;
+        }
+
+        .collage-column:nth-child(2) {
+            animation: scrollDown 60s linear infinite;
+        }
+
+        .collage-column:nth-child(3) {
+            animation: scrollUp 52s linear infinite;
+        }
+
+        .collage-column:nth-child(4) {
+            animation: scrollDown 58s linear infinite;
+        }
+
+        @keyframes scrollUp {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+
+        @keyframes scrollDown {
+            0% { transform: translateY(-50%); }
+            100% { transform: translateY(0); }
+        }
+
+        .photo-card {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            padding: 5px;
+
+            background: linear-gradient(
+                145deg,
+                #FFFDF8,
+                #EADCC8
+            );
+
+            border: 1px solid rgba(184, 148, 85, 0.45);
+
+            box-shadow: 0 12px 30px rgba(91, 67, 48, 0.13);
+
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .photo-card:hover {
+            transform: scale(1.03);
+            border-color: var(--color-gold-antique);
+            box-shadow: 0 15px 35px rgba(176, 139, 85, 0.25);
+            z-index: 5;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 5px;
+            display: block;
+            filter: contrast(0.98) saturate(0.88);
+        }
+
+        .photo-card-caption {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+
+            background: rgba(250, 247, 240, 0.94);
+            padding: 6px 10px;
+            border-radius: 4px;
+
+            font-family: var(--font-cormorant);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #70534B;
+
+            border-left: 3px solid var(--color-gold-antique);
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* ==========================================================
+           5. BACKGROUND DECORATIVE OVERLAYS
+           ========================================================== */
+
+        .overlay-vignette {
+            position: absolute;
+            inset: 0;
+
+            background: linear-gradient(
+                90deg,
+                rgba(250,247,240,0.93) 0%,
+                rgba(250,247,240,0.78) 45%,
+                rgba(250,247,240,0.68) 100%
+            );
+
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .overlay-alpona-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.09;
+
+            background-image: radial-gradient(
+                #B89455 1px,
+                transparent 1px
+            );
+
+            background-size: 34px 34px;
+
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        #petalCanvas {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        /* ==========================================================
+           5A. ANIMATED ALPONA BACKGROUND MOTIFS
+           ========================================================== */
+
+        .alpona {
+            position: absolute;
+            width: 270px;
+            height: 270px;
+            z-index: 5;
+            pointer-events: none;
+            opacity: 0.24;
+        }
+
+        .alpona svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .alpona path,
+        .alpona circle,
+        .alpona ellipse {
+            fill: none;
+            stroke: var(--antique-gold);
+            stroke-width: 1.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 500;
+            stroke-dashoffset: 500;
+            animation: drawAlpona 9s ease-in-out infinite alternate;
+        }
+
+        .alpona circle,
+        .alpona ellipse {
+            animation-delay: 0.5s;
+        }
+
+        .alpona-top-left {
+            top: -75px;
+            left: -75px;
+        }
+
+        .alpona-bottom-right {
+            bottom: -80px;
+            right: -80px;
+            transform: rotate(35deg);
+        }
+
+        .alpona-top-right {
+            top: 20%;
+            right: -150px;
+            width: 220px;
+            height: 220px;
+            opacity: 0.12;
+        }
+
+        @keyframes drawAlpona {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        /* ==========================================================
+           5B. FLOATING FLORAL MOTIFS
+           ========================================================== */
+
+        .floral-motif {
+            position: absolute;
+            z-index: 5;
+            pointer-events: none;
+            color: var(--color-terracotta);
+            opacity: 0.35;
+            animation: floralFloat 7s ease-in-out infinite;
+        }
+
+        .floral-motif svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .floral-motif path,
+        .floral-motif circle,
+        .floral-motif ellipse {
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .floral-top-right {
+            top: 12%;
+            right: 12%;
+            width: 95px;
+            height: 95px;
+            animation-delay: 1s;
+        }
+
+        .floral-bottom-left {
+            bottom: 13%;
+            left: 8%;
+            width: 115px;
+            height: 115px;
+            animation-delay: 2.5s;
+        }
+
+        .floral-middle-right {
+            top: 58%;
+            right: 36%;
+            width: 65px;
+            height: 65px;
+            opacity: 0.22;
+            animation-delay: 3.5s;
+        }
+
+        @keyframes floralFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-12px) rotate(8deg);
+            }
+        }
+
+        /* ==========================================================
+           6. BRAND HEADER
+           ========================================================== */
+
+        .portal-header {
+            position: relative;
+            z-index: 10;
+
+            padding: 24px 60px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-container {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+        }
+
+        .brand-title {
+            font-family: var(--font-cinzel);
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+
+            background: linear-gradient(
+                135deg,
+                #A17A43,
+                #D0AD76,
+                #927344
+            );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .brand-tagline {
+            font-family: var(--font-cormorant);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #A17A56;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        /* ==========================================================
+           7. MAIN CONTENT AREA
+           ========================================================== */
+
+        .main-container {
+            position: relative;
+            z-index: 10;
+
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 40px;
+
+            padding: 0 8% 20px 8%;
+
+            flex-grow: 1;
+            max-width: 1600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* ==========================================================
+           8. LEFT STORYTELLING SECTION
+           ========================================================== */
+
+        .story-section {
+            padding-right: 20px;
+        }
+
+        .decorative-script-flourish {
+            font-family: var(--font-script);
+            font-size: 2.4rem;
+            color: var(--color-terracotta);
+            line-height: 1;
+            margin-bottom: 2px;
+        }
+
+        .story-heading {
+            font-family: var(--font-cormorant);
+            font-size: clamp(2.8rem, 4.2vw, 4.4rem);
+            font-weight: 600;
+            line-height: 1.12;
+            color: var(--color-text);
+            margin-bottom: 16px;
+        }
+
+        .story-heading span.script-accent {
+            font-family: var(--font-script);
+            font-weight: 400;
+            font-size: 1.15em;
+
+            background: linear-gradient(
+                135deg,
+                #B97868,
+                #C9A66B,
+                #A17A43
+            );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            display: block;
+            margin-top: 2px;
+        }
+
+        .story-description {
+            font-family: var(--font-cormorant);
+            font-size: clamp(1.2rem, 1.45vw, 1.48rem);
+            line-height: 1.6;
+            color: #705D51;
+            max-width: 560px;
+            margin-bottom: 24px;
+        }
+
+        /* ==========================================================
+           9. CELEBRATION BADGES
+           ========================================================== */
+
+        .milestones-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            max-width: 600px;
+        }
+
+        .milestone-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 7px 14px;
+            border-radius: 4px;
+
+            background: rgba(255, 253, 248, 0.88);
+            border: 1px solid rgba(184, 148, 85, 0.32);
+
+            font-family: var(--font-sans);
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #70534B;
+            letter-spacing: 0.5px;
+
+            backdrop-filter: blur(10px);
+
+            box-shadow: 0 3px 12px rgba(91, 67, 48, 0.04);
+
+            transition: var(--transition-smooth);
+        }
+
+        .milestone-badge:hover {
+            background: #F3E9D9;
+            border-color: var(--color-gold-bright);
+            transform: translateY(-2px);
+        }
+
+        .milestone-badge i {
+            color: var(--color-terracotta);
+            font-size: 0.8rem;
+        }
+
+        /* ==========================================================
+           10. RIGHT LOGIN SECTION
+           ========================================================== */
+
+        .login-section {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .royal-card {
+            position: relative;
+
+            width: 100%;
+            max-width: 440px;
+
+            background: var(--grad-card);
+
+            border-radius: 14px;
+            padding: 38px 34px;
+
+            box-shadow: var(--shadow-card), var(--shadow-gold);
+
+            border: 1px solid rgba(184, 148, 85, 0.55);
+
+            color: var(--color-text);
+
+            transition: var(--transition-smooth);
+            overflow: hidden;
+        }
+
+        /* ==========================================================
+           11. ALPONA CORNER DECORATIONS
+           ========================================================== */
+
+        .alpona-corner {
+            position: absolute;
+            width: 42px;
+            height: 42px;
+            pointer-events: none;
+            opacity: 0.75;
+        }
+
+        .alpona-corner.top-left {
+            top: 12px;
+            left: 12px;
+            border-top: 2px solid var(--color-gold-antique);
+            border-left: 2px solid var(--color-gold-antique);
+            border-top-left-radius: 8px;
+        }
+
+        .alpona-corner.top-right {
+            top: 12px;
+            right: 12px;
+            border-top: 2px solid var(--color-gold-antique);
+            border-right: 2px solid var(--color-gold-antique);
+            border-top-right-radius: 8px;
+        }
+
+        .alpona-corner.bottom-left {
+            bottom: 12px;
+            left: 12px;
+            border-bottom: 2px solid var(--color-gold-antique);
+            border-left: 2px solid var(--color-gold-antique);
+            border-bottom-left-radius: 8px;
+        }
+
+        .alpona-corner.bottom-right {
+            bottom: 12px;
+            right: 12px;
+            border-bottom: 2px solid var(--color-gold-antique);
+            border-right: 2px solid var(--color-gold-antique);
+            border-bottom-right-radius: 8px;
+        }
+
+        /* ==========================================================
+           12. LOGIN CARD HEADER
+           ========================================================== */
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .card-header-icon {
+            color: var(--color-terracotta);
+            font-size: 1.5rem;
+            margin-bottom: 6px;
+        }
+
+        .card-title {
+            font-family: var(--font-cinzel);
+            font-size: 1.6rem;
+
+            background: linear-gradient(
+                135deg,
+                #A17A43,
+                #C9A66B,
+                #927344
+            );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            font-weight: 700;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+        }
+
+        .card-subtitle {
+            font-family: var(--font-cormorant);
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #94745D;
+            letter-spacing: 0.5px;
+        }
+
+        /* ==========================================================
+           13. FORM STYLING
+           ========================================================== */
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            position: relative;
+        }
+
+        .form-label {
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #80664E;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            color: var(--color-gold-antique);
+            font-size: 0.95rem;
+            pointer-events: none;
+            transition: var(--transition-smooth);
+        }
+
+        .form-input {
+            width: 100%;
+
+            padding: 12px 42px 12px 40px;
+
+            font-family: var(--font-sans);
+            font-size: 0.92rem;
+            color: var(--color-text);
+
+            background: #FFFDF9;
+            border: 1px solid #E3D5C0;
+            border-radius: 7px;
+
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .form-input::placeholder {
+            color: #B5A797;
+        }
+
+        .form-input:focus {
+            background: #FFFFFF;
+            border-color: var(--color-gold-bright);
+
+            box-shadow: 0 0 0 3px rgba(201, 166, 107, 0.16);
+        }
+
+        .form-input.error {
+            border-color: var(--color-error);
+            background-color: #FFF4F1;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+
+            background: none;
+            border: none;
+
+            color: #A17A43;
+            cursor: pointer;
+
+            padding: 4px;
+            font-size: 0.95rem;
+
+            transition: color 0.2s;
+        }
+
+        .toggle-password:hover {
+            color: var(--color-terracotta);
+        }
+
+        .error-message {
+            font-size: 0.75rem;
+            color: var(--color-error);
+            display: none;
+            margin-top: 2px;
+        }
+
+        /* ==========================================================
+           14. FORM OPTIONS
+           ========================================================== */
+
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            margin-top: 2px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            cursor: pointer;
+            color: var(--color-text-secondary);
+
+            font-family: var(--font-sans);
+        }
+
+        .remember-me input[type="checkbox"] {
+            accent-color: var(--color-terracotta);
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+        }
+
+        .forgot-link {
+            color: #A17A43;
+            text-decoration: none;
+            font-family: var(--font-sans);
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            transition: color 0.2s;
+        }
+
+        .forgot-link:hover {
+            color: var(--color-terracotta);
+            text-decoration: underline;
+        }
+
+        /* ==========================================================
+           15. ACCESS GALLERY BUTTON
+           ========================================================== */
+
+        .btn-submit {
+            width: 100%;
+            padding: 13px;
+            margin-top: 4px;
+
+            border: 1px solid rgba(176, 139, 85, 0.35);
+            border-radius: 6px;
+
+            background: var(--grad-button);
+            color: #49372B;
+
+            font-family: var(--font-cinzel);
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+
+            cursor: pointer;
+
+            box-shadow: 0 6px 20px rgba(176, 139, 85, 0.22);
+
+            transition: var(--transition-smooth);
+
+            position: relative;
+            overflow: hidden;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 9px 25px rgba(176, 139, 85, 0.32);
+            filter: brightness(1.04);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* ==========================================================
+           16. GOOGLE SIGN-IN
+           ========================================================== */
+
+        .divider-container {
+            display: flex;
+            align-items: center;
+            margin: 16px 0 12px;
+        }
+
+        .divider-line {
+            flex-grow: 1;
+            height: 1px;
+            background: rgba(184, 148, 85, 0.3);
+        }
+
+        .divider-text {
+            padding: 0 12px;
+
+            font-family: var(--font-cormorant);
+            font-size: 0.92rem;
+            font-weight: 600;
+
+            color: #A17A56;
+
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-google {
+            width: 100%;
+            padding: 10px;
+
+            border: 1px solid #E3D5C0;
+            border-radius: 6px;
+
+            background: #FFFFFF;
+            color: var(--color-text);
+
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 500;
+
+            cursor: pointer;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            transition: var(--transition-smooth);
+        }
+
+        .btn-google:hover {
+            background: #F7F0E5;
+            border-color: var(--color-gold-bright);
+        }
+
+        /* ==========================================================
+           17. FOOTER
+           ========================================================== */
+
+        .portal-footer {
+            position: relative;
+            z-index: 10;
+
+            padding: 16px 60px;
+
+            background: linear-gradient(
+                180deg,
+                rgba(244, 237, 226, 0.94),
+                rgba(250, 247, 240, 0.98)
+            );
+
+            border-top: 1px solid rgba(184, 148, 85, 0.3);
+
+            display: grid;
+            grid-template-columns: 1fr 1.6fr 1fr;
+
+            align-items: center;
+            gap: 20px;
+
+            font-size: 0.82rem;
+            color: var(--color-text-secondary);
+        }
+
+        .footer-left {
+            text-align: left;
+        }
+
+        .footer-center {
+            text-align: center;
+
+            font-family: var(--font-cormorant);
+            font-size: 1.05rem;
+
+            color: #94745D;
+            letter-spacing: 0.5px;
+            font-style: italic;
+        }
+
+        .footer-right {
+            text-align: right;
+
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 16px;
+        }
+
+        .footer-link {
+            color: #A17A43;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-link:hover {
+            color: var(--color-terracotta);
+        }
+
+        /* ==========================================================
+           18. PASSWORD RECOVERY MODAL
+           ========================================================== */
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+
+            background: rgba(74, 55, 42, 0.48);
+            backdrop-filter: blur(8px);
+
+            z-index: 100;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            opacity: 0;
+            pointer-events: none;
+
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background: linear-gradient(
+                145deg,
+                #FFFDF9,
+                #F8F0E4
+            );
+
+            border: 1px solid var(--color-gold-antique);
+            border-radius: 10px;
+
+            width: 90%;
+            max-width: 420px;
+
+            padding: 30px;
+
+            box-shadow: 0 20px 60px rgba(65, 45, 30, 0.2);
+
+            position: relative;
+
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+
+            color: var(--color-text);
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+
+            background: none;
+            border: none;
+
+            font-size: 1.2rem;
+            color: #A17A43;
+
+            cursor: pointer;
+        }
+
+        /* ==========================================================
+           19. TOAST NOTIFICATION
+           ========================================================== */
+
+        .toast-notification {
+            position: fixed;
+            bottom: 80px;
+            right: 30px;
+
+            padding: 12px 22px;
+            border-radius: 6px;
+
+            background: #FFFDF8;
+            color: #70534B;
+
+            border: 1px solid var(--color-gold-antique);
+
+            box-shadow: 0 10px 25px rgba(91, 67, 48, 0.15);
+
+            font-size: 0.88rem;
+            z-index: 100;
+
+            transform: translateY(100px);
+            opacity: 0;
+
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* ==========================================================
+           20. RESPONSIVE DESIGN
+           ========================================================== */
+
+        @media (max-width: 1024px) {
+
+            .portal-wrapper {
+                min-height: 100vh;
+                overflow-y: auto;
+            }
+
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 20px 24px;
+            }
+
+            .story-section {
+                padding-right: 0;
+                text-align: center;
+            }
+
+            .story-description {
+                margin: 0 auto 24px;
+            }
+
+            .milestones-grid {
+                justify-content: center;
+                margin: 0 auto;
+            }
+
+            .login-section {
+                justify-content: center;
+            }
+
+            .portal-footer {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                text-align: center;
+                padding: 20px;
+                background: #F4EDE2;
+            }
+
+            .footer-left,
+            .footer-center,
+            .footer-right {
+                text-align: center;
+                justify-content: center;
+            }
+
+            .collage-background-container {
+                width: 160vw;
+                height: 160vh;
+            }
+
+            .overlay-vignette {
+                background: rgba(250, 247, 240, 0.78);
+            }
+
+            .alpona-top-right {
+                right: -170px;
+            }
+
+            .floral-middle-right {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .portal-header {
+                padding: 16px 20px;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .brand-title {
+                font-size: 1.5rem;
+            }
+
+            .brand-tagline {
+                font-size: 0.9rem;
+                letter-spacing: 3px;
+            }
+
+            .royal-card {
+                padding: 28px 20px;
+                background: #FFFDF8;
+            }
+
+            .story-heading {
+                font-size: 2.2rem;
+            }
+
+            .decorative-script-flourish {
+                font-size: 2rem;
+            }
+
+            .milestone-badge {
+                font-size: 0.74rem;
+                padding: 7px 10px;
+            }
+
+            .form-options {
+                font-size: 0.75rem;
+            }
+
+            .toast-notification {
+                left: 15px;
+                right: 15px;
+                bottom: 20px;
+            }
+
+            .alpona {
+                width: 160px;
+                height: 160px;
+                opacity: 0.16;
+            }
+
+            .alpona-top-left {
+                top: -65px;
+                left: -65px;
+            }
+
+            .alpona-bottom-right {
+                bottom: -65px;
+                right: -65px;
+            }
+
+            .alpona-top-right {
+                display: none;
+            }
+
+            .floral-top-right {
+                width: 60px;
+                height: 60px;
+                right: 5%;
+            }
+
+            .floral-bottom-left {
+                width: 75px;
+                height: 75px;
+                left: 3%;
+            }
+        }
+
+        /* ==========================================================
+           21. ACCESSIBILITY – REDUCED MOTION
+           ========================================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            #petalCanvas {
+                display: none;
+            }
+
+            .collage-column {
+                animation: none !important;
+            }
+
+            .alpona path,
+            .alpona circle,
+            .alpona ellipse {
+                stroke-dashoffset: 0;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Falling Rose Petals Canvas -->
+    <canvas id="petalCanvas" aria-hidden="true"></canvas>
+
+    <div class="portal-wrapper">
+
+        <!-- ======================================================
+             BACKGROUND PHOTOGRAPHY COLLAGE
+             ====================================================== -->
+
+        <div class="collage-background-container" aria-hidden="true">
+
+            <!-- COLUMN 1 -->
+            <div class="collage-column">
+
+                <div class="photo-card" title="Bengali Wedding">
+                    <img src="https://images.unsplash.com/photo-1742891602328-5425e0114edc?auto=format&fit=crop&w=900&q=85"
+                         alt="Bengali bride in traditional wedding attire" loading="lazy">
+                    <div class="photo-card-caption">
+                        <span>Bengali Weddings</span>
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                </div>
+
+                <div class="photo-card" title="Annaprashan">
+                    <img src="https://images.unsplash.com/photo-1570560558077-45ad028193e5?auto=format&fit=crop&w=900&q=85"
+                         alt="Mother feeding her baby" loading="lazy">
+                    <div class="photo-card-caption">
+                        <span>Annaprashan • First Feeding</span>
+                        <i class="fa-solid fa-bowl-rice"></i>
+                    </div>
+                </div>
+
+                <div class="photo-card" title="Newborn Photography">
+                    <img src="https://images.unsplash.com/photo-1773243086631-962baefccd8a?auto=format&fit=crop&w=900&q=85"
+                         alt="Sleeping newborn baby" loading="lazy">
+                    <div class="photo-card-caption">
+                        <span>Newborn Sessions</span>
+                        <i class="fa-solid fa-baby"></i>
+                    </div>
+                </div>
+
+                <div class="photo-card" title="Family Portrait">
+                    <img src="https://images.unsplash.com/photo-1774437891904-3c642f45d05d?auto=format&fit=crop&w=900&q=85"
+                         alt="Indian family in traditional attire" loading="lazy">
+                    <div class="photo-card-caption">
+                        <span>Family Portraits</span>
+                        <i class="fa-solid fa-people-roof"></i>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- COLUMN 2 -->
+            <div class="collage-column">
+
+                <div class="photo-card" title="Haldi Ceremony">
+                    <img src="https://images.unsplash.com/photo-1771992231280-5af0aaba26ea?auto=format&fit=crop&w=900&q=85"
+                         alt="Indian bride adorned with marigold flowers at Haldi" loading="lazy">
+                    <div class="photo-card-caption">
+                        <span>Haldi Celebrations</span>
+                        <i class="fa-solid fa-spa"></i>
+                    </div>
+                </div>
+
+                <div class="photo-card" title="Baby Shower">
+                    <img src="https://images.unsplash.com/photo-1769618097167-1a8c39a67e8b?auto=format&fit=crop&w=900&q=85"
+                         alt="Pregnant woman celebrating a baby shower" loading="lazy">
+                    <div class="photo-card-caption">
+                        <span>Baby Showers • Sadh</span>
+                        <i class="fa-solid fa-hands-holding-child"></i>
+                    </div>
+                </div>
+
+                <div class="photo-card" title="Christmas Gathering">
+                    <img src="https://images.unsplash.com/photo-1763823381871-4fa9ac0a557c?auto=format&fit=crop&w=900&q=85"
+                         alt="Family celebrating Christmas together" loading="lazy">
+                    <div class="photo-card-caption">
+                        <span>Christmas Gatherings</span>
+                        <i class="fa-solid fa-tree"></i>
+                    </div>
+                </div>
+
+                <div class="photo-card" title="Durga Puja">
+                    <img src="https://images.unsplash.com/photo-1768465337818-73814111aba4?auto=format&fit=crop&w=900&q=85"
+                         alt="Goddess Durga idol at a Kolkata pandal" loading="lazy">
+                    <div class="photo-card-caption">
+                        <span>Durga Puja Memories</span>
+                        <i class="fa-solid fa-om"></i>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- COLUMN 3 -->
+            <div class="collage-column">
+
+                <div class="photo-card" title="Housewarming">
+                    <img src="https://images.unsplash.com/photo-1730130596440-e9925840f028?auto=format&fit=crop&w=900&q=85"
+                         alt="Indian family celebrating a new home" loading="lazy">
+                    <div class="photo-card-caption">
+                        <span>Housewarming • Griha Pravesh</span>
+                        <i class="fa-solid fa-house-chimney-window"></i>
+                    </div>
+                </div>
+
+                <div class="photo-card" title="Bengali Wedding">
+                    <img src="https://images.unsplash.com/photo-1742891602328-5425e0114edc?auto=format&fit=crop&w=900&q=85"
+                         alt="Bengali bridal portrait" loading="lazy">
+                    <div class="photo-card-caption">
+                        <span>Wedding Traditions</span>
+                        <i class="fa-solid fa-ring"></i>
+                    </div>
+                </div>
+
+                <div class="photo-card" title="Family Portrait">
+                    <img src="https://images.unsplash.com/photo-1774437891904-3c642f45d05d?auto=format&fit=crop&w=900&q=85"
+                         alt="Traditional Indian family portrait" loading="lazy">
+                    <div class="photo-card-caption">
+                        <span>Generational Memories</span>
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                </div>
+
+                <div class="photo-card" title="Newborn">
+                    <img src="https://images.unsplash.com/photo-1773243086631-962baefccd8a?auto=format&fit=crop&w=900&q=85"
+                         alt="Newborn baby photography" loading="lazy">
+                    <div class="photo-card-caption">
+                        <span>Little Beginnings</span>
+                        <i class="fa-solid fa-baby"></i>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- COLUMN 4 -->
+            <div class="collage-column">
+
+                <div class="photo-card" title="Durga Puja">
+                    <img src="https://images.unsplash.com/photo-1768465337818-73814111aba4?auto=format&fit=crop&w=900&q=85"
+                         alt="Durga Puja celebrations in Kolkata" loading="lazy">
+                    <div class="photo-card-caption">
+                        <span>Durga Puja Celebrations</span>
+                        <i class="fa-solid fa-sun"></i>
+                    </div>
+                </div>
+
+                <div class="photo-card" title="Haldi">
+                    <img src="https://images.unsplash.com/photo-1771992231280-5af0aaba26ea?auto=format&fit=crop&w=900&q=85"
+                         alt="Haldi bride with floral jewellery" loading="lazy">
+                    <div class="photo-card-caption">
+                        <span>Haldi & Floral Moments</span>
+                        <i class="fa-solid fa-spa"></i>
+                    </div>
+                </div>
+
+                <div class="photo-card" title="Baby Shower">
+                    <img src="https://images.unsplash.com/photo-1769618097167-1a8c39a67e8b?auto=format&fit=crop&w=900&q=85"
+                         alt="Baby shower celebration" loading="lazy">
+                    <div class="photo-card-caption">
+                        <span>Celebrating New Life</span>
+                        <i class="fa-solid fa-gift"></i>
+                    </div>
+                </div>
+
+                <div class="photo-card" title="Christmas">
+                    <img src="https://images.unsplash.com/photo-1763823381871-4fa9ac0a557c?auto=format&fit=crop&w=900&q=85"
+                         alt="Christmas family gathering" loading="lazy">
+                    <div class="photo-card-caption">
+                        <span>Festive Family Moments</span>
+                        <i class="fa-solid fa-tree"></i>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- BACKGROUND OVERLAYS -->
+        <div class="overlay-vignette" aria-hidden="true"></div>
+        <div class="overlay-alpona-pattern" aria-hidden="true"></div>
+
+        <!-- ======================================================
+             ANIMATED ALPONA DECORATIONS
+             ====================================================== -->
+
+        <!-- Top-left Alpona -->
+        <div class="alpona alpona-top-left" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+                <g transform="translate(100 100)">
+
+                    <circle r="18"/>
+                    <circle r="30"/>
+                    <circle r="45"/>
+
+                    <path d="
+                        M0 -18
+                        C-12 -38 -35 -45 -30 -65
+                        C-25 -85 0 -90 0 -110
+                        C0 -90 25 -85 30 -65
+                        C35 -45 12 -38 0 -18
+                    "/>
+
+                    <path d="
+                        M0 18
+                        C-12 38 -35 45 -30 65
+                        C-25 85 0 90 0 110
+                        C0 90 25 85 30 65
+                        C35 45 12 38 0 18
+                    "/>
+
+                    <path d="
+                        M-18 0
+                        C-38 -12 -45 -35 -65 -30
+                        C-85 -25 -90 0 -110 0
+                        C-90 0 -85 25 -65 30
+                        C-45 35 -38 12 -18 0
+                    "/>
+
+                    <path d="
+                        M18 0
+                        C38 -12 45 -35 65 -30
+                        C85 -25 90 0 110 0
+                        C90 0 85 25 65 30
+                        C45 35 38 12 18 0
+                    "/>
+
+                    <path d="
+                        M-13 -13 Q-45 -45 -65 -65
+                        M13 -13 Q45 -45 65 -65
+                        M-13 13 Q-45 45 -65 65
+                        M13 13 Q45 45 65 65
+                    "/>
+
+                    <circle cx="0" cy="-75" r="5"/>
+                    <circle cx="0" cy="75" r="5"/>
+                    <circle cx="-75" cy="0" r="5"/>
+                    <circle cx="75" cy="0" r="5"/>
+
+                    <circle cx="-53" cy="-53" r="4"/>
+                    <circle cx="53" cy="-53" r="4"/>
+                    <circle cx="-53" cy="53" r="4"/>
+                    <circle cx="53" cy="53" r="4"/>
+
+                </g>
+            </svg>
+        </div>
+
+        <!-- Top-right Alpona -->
+        <div class="alpona alpona-top-right" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+                <g transform="translate(100 100)">
+
+                    <circle r="15"/>
+                    <circle r="28"/>
+                    <circle r="42"/>
+
+                    <path d="
+                        M0 -42
+                        C-10 -58 -30 -65 -25 -82
+                        C-20 -98 0 -105 0 -120
+                        C0 -105 20 -98 25 -82
+                        C30 -65 10 -58 0 -42
+                    "/>
+
+                    <path d="
+                        M0 42
+                        C-10 58 -30 65 -25 82
+                        C-20 98 0 105 0 120
+                        C0 105 20 98 25 82
+                        C30 65 10 58 0 42
+                    "/>
+
+                    <path d="
+                        M-42 0
+                        C-58 -10 -65 -30 -82 -25
+                        C-98 -20 -105 0 -120 0
+                        C-105 0 -98 20 -82 25
+                        C-65 30 -58 10 -42 0
+                    "/>
+
+                    <path d="
+                        M42 0
+                        C58 -10 65 -30 82 -25
+                        C98 -20 105 0 120 0
+                        C105 0 98 20 82 25
+                        C65 30 58 10 42 0
+                    "/>
+
+                    <circle cx="0" cy="-88" r="5"/>
+                    <circle cx="0" cy="88" r="5"/>
+                    <circle cx="-88" cy="0" r="5"/>
+                    <circle cx="88" cy="0" r="5"/>
+
+                    <ellipse cx="-58" cy="-58" rx="8" ry="13" transform="rotate(-45 -58 -58)"/>
+                    <ellipse cx="58" cy="-58" rx="8" ry="13" transform="rotate(45 58 -58)"/>
+                    <ellipse cx="-58" cy="58" rx="8" ry="13" transform="rotate(45 -58 58)"/>
+                    <ellipse cx="58" cy="58" rx="8" ry="13" transform="rotate(-45 58 58)"/>
+
+                </g>
+            </svg>
+        </div>
+
+        <!-- Bottom-right Alpona -->
+        <div class="alpona alpona-bottom-right" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+                <g transform="translate(100 100)">
+
+                    <circle r="20"/>
+                    <circle r="35"/>
+                    <circle r="50"/>
+
+                    <path d="
+                        M0 -20
+                        C-15 -45 -40 -48 -35 -72
+                        C-30 -95 0 -100 0 -120
+                        C0 -100 30 -95 35 -72
+                        C40 -48 15 -45 0 -20
+                    "/>
+
+                    <path d="
+                        M0 20
+                        C-15 45 -40 48 -35 72
+                        C-30 95 0 100 0 120
+                        C0 100 30 95 35 72
+                        C40 48 15 45 0 20
+                    "/>
+
+                    <path d="
+                        M-20 0
+                        C-45 -15 -48 -40 -72 -35
+                        C-95 -30 -100 0 -120 0
+                        C-100 0 -95 30 -72 35
+                        C-48 40 -45 15 -20 0
+                    "/>
+
+                    <path d="
+                        M20 0
+                        C45 -15 48 -40 72 -35
+                        C95 -30 100 0 120 0
+                        C100 0 95 30 72 35
+                        C48 40 45 15 20 0
+                    "/>
+
+                    <circle cx="0" cy="-85" r="5"/>
+                    <circle cx="0" cy="85" r="5"/>
+                    <circle cx="-85" cy="0" r="5"/>
+                    <circle cx="85" cy="0" r="5"/>
+
+                    <circle cx="-60" cy="-60" r="5"/>
+                    <circle cx="60" cy="-60" r="5"/>
+                    <circle cx="-60" cy="60" r="5"/>
+                    <circle cx="60" cy="60" r="5"/>
+
+                </g>
+            </svg>
+        </div>
+
+        <!-- ======================================================
+             FLOATING FLORAL MOTIFS
+             ====================================================== -->
+
+        <!-- Floral motif 1 -->
+        <div class="floral-motif floral-top-right" aria-hidden="true">
+            <svg viewBox="0 0 100 100">
+                <g transform="translate(50 50)">
+
+                    <ellipse cx="0" cy="-23" rx="10" ry="19"/>
+                    <ellipse cx="0" cy="-23" rx="10" ry="19" transform="rotate(45)"/>
+                    <ellipse cx="0" cy="-23" rx="10" ry="19" transform="rotate(90)"/>
+                    <ellipse cx="0" cy="-23" rx="10" ry="19" transform="rotate(135)"/>
+                    <ellipse cx="0" cy="-23" rx="10" ry="19" transform="rotate(180)"/>
+                    <ellipse cx="0" cy="-23" rx="10" ry="19" transform="rotate(225)"/>
+                    <ellipse cx="0" cy="-23" rx="10" ry="19" transform="rotate(270)"/>
+                    <ellipse cx="0" cy="-23" rx="10" ry="19" transform="rotate(315)"/>
+
+                    <circle r="9"/>
+                    <circle r="3"/>
+
+                </g>
+            </svg>
+        </div>
+
+        <!-- Floral motif 2 -->
+        <div class="floral-motif floral-bottom-left" aria-hidden="true">
+            <svg viewBox="0 0 100 100">
+                <g transform="translate(50 50)">
+
+                    <ellipse cx="0" cy="-25" rx="12" ry="22"/>
+                    <ellipse cx="0" cy="-25" rx="12" ry="22" transform="rotate(60)"/>
+                    <ellipse cx="0" cy="-25" rx="12" ry="22" transform="rotate(120)"/>
+                    <ellipse cx="0" cy="-25" rx="12" ry="22" transform="rotate(180)"/>
+                    <ellipse cx="0" cy="-25" rx="12" ry="22" transform="rotate(240)"/>
+                    <ellipse cx="0" cy="-25" rx="12" ry="22" transform="rotate(300)"/>
+
+                    <circle r="10"/>
+                    <circle r="3"/>
+
+                    <path d="M-40 0 Q-30 -10 -20 -5"/>
+                    <path d="M40 0 Q30 10 20 5"/>
+
+                </g>
+            </svg>
+        </div>
+
+        <!-- Floral motif 3 -->
+        <div class="floral-motif floral-middle-right" aria-hidden="true">
+            <svg viewBox="0 0 100 100">
+                <g transform="translate(50 50)">
+
+                    <ellipse cx="0" cy="-20" rx="8" ry="16"/>
+                    <ellipse cx="0" cy="-20" rx="8" ry="16" transform="rotate(45)"/>
+                    <ellipse cx="0" cy="-20" rx="8" ry="16" transform="rotate(90)"/>
+                    <ellipse cx="0" cy="-20" rx="8" ry="16" transform="rotate(135)"/>
+                    <ellipse cx="0" cy="-20" rx="8" ry="16" transform="rotate(180)"/>
+                    <ellipse cx="0" cy="-20" rx="8" ry="16" transform="rotate(225)"/>
+                    <ellipse cx="0" cy="-20" rx="8" ry="16" transform="rotate(270)"/>
+                    <ellipse cx="0" cy="-20" rx="8" ry="16" transform="rotate(315)"/>
+
+                    <circle r="7"/>
+
+                </g>
+            </svg>
+        </div>
+
+        <!-- ======================================================
+             HEADER
+             ====================================================== -->
+
+        <header class="portal-header">
+
+            <a href="#" class="brand-container" aria-label="BRO AND BRO Home">
+
+                <span class="brand-title">Bro and Bro</span>
+
+                <span class="brand-tagline">The Art of Memories</span>
+
+            </a>
+
+        </header>
+
+        <!-- ======================================================
+             MAIN CONTENT
+             ====================================================== -->
+
+        <main class="main-container">
+
+            <!-- LEFT STORYTELLING SECTION -->
+
+            <section class="story-section">
+
+                <div class="decorative-script-flourish">
+                    ~ Forever Cherished ~
+                </div>
+
+                <h1 class="story-heading">
+
+                    Some Moments.
+
+                    <span class="script-accent">
+                        Forever Memories.
+                    </span>
+
+                </h1>
+
+                <p class="story-description">
+                    Every celebration tells a beautiful story.
+                    Every photograph preserves a little piece of happiness.
+                    And every memory deserves to stay with us forever.
+                </p>
+
+                <div class="milestones-grid">
+
+                    <div class="milestone-badge">
+                        <i class="fa-solid fa-ring"></i>
+                        <span>Bengali & Vedic Weddings</span>
+                    </div>
+
+                    <div class="milestone-badge">
+                        <i class="fa-solid fa-sun"></i>
+                        <span>Gaye Holud & Mehendi</span>
+                    </div>
+
+                    <div class="milestone-badge">
+                        <i class="fa-solid fa-bowl-rice"></i>
+                        <span>Annaprashan Rice Ceremony</span>
+                    </div>
+
+                    <div class="milestone-badge">
+                        <i class="fa-solid fa-hands-holding-child"></i>
+                        <span>Sadh / Baby Shower</span>
+                    </div>
+
+                    <div class="milestone-badge">
+                        <i class="fa-solid fa-baby"></i>
+                        <span>Newborn Sessions</span>
+                    </div>
+
+                    <div class="milestone-badge">
+                        <i class="fa-solid fa-om"></i>
+                        <span>Durga Puja & Festivals</span>
+                    </div>
+
+                    <div class="milestone-badge">
+                        <i class="fa-solid fa-moon"></i>
+                        <span>Eid & Christmas Gatherings</span>
+                    </div>
+
+                    <div class="milestone-badge">
+                        <i class="fa-solid fa-house-chimney-window"></i>
+                        <span>Griha Pravesh & Galas</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- RIGHT LOGIN SECTION -->
+
+            <section class="login-section">
+
+                <div class="royal-card">
+
+                    <!-- Decorative Corners -->
+
+                    <div class="alpona-corner top-left"></div>
+                    <div class="alpona-corner top-right"></div>
+                    <div class="alpona-corner bottom-left"></div>
+                    <div class="alpona-corner bottom-right"></div>
+
+                    <!-- Card Header -->
+
+                    <div class="card-header">
+
+                        <div class="card-header-icon">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+
+                        <h2 class="card-title">
+                            Welcome Back
+                        </h2>
+
+                        <p class="card-subtitle">
+                            Unlock your cherished family gallery
+                        </p>
+
+                    </div>
+
+                    <!-- LOGIN FORM -->
+
+                    <form class="login-form" id="loginForm" novalidate>
+
+                        <!-- Client ID -->
+
+                        <div class="form-group">
+
+                            <label for="clientId" class="form-label">
+                                Client ID / Email
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-regular fa-envelope input-icon"></i>
+
+                                <input
+                                    type="text"
+                                    id="clientId"
+                                    name="clientId"
+                                    class="form-input"
+                                    placeholder="client@broandbro.in"
+                                    required
+                                    autocomplete="username"
+                                >
+
+                            </div>
+
+                            <span class="error-message" id="emailError">
+                                Please enter a valid Client ID or Email Address.
+                            </span>
+
+                        </div>
+
+                        <!-- Password -->
+
+                        <div class="form-group">
+
+                            <label for="password" class="form-label">
+                                Access Passcode
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-lock input-icon"></i>
+
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    class="form-input"
+                                    placeholder="••••••••••••"
+                                    required
+                                    autocomplete="current-password"
+                                >
+
+                                <button
+                                    type="button"
+                                    class="toggle-password"
+                                    id="togglePasswordBtn"
+                                    aria-label="Toggle Passcode Visibility"
+                                >
+                                    <i class="fa-regular fa-eye" id="togglePasswordIcon"></i>
+                                </button>
+
+                            </div>
+
+                            <span class="error-message" id="passwordError">
+                                Passcode must be at least 6 characters.
+                            </span>
+
+                        </div>
+
+                        <!-- FORM OPTIONS -->
+
+                        <div class="form-options">
+
+                            <label class="remember-me">
+
+                                <input type="checkbox" id="rememberMe">
+
+                                <span>Remember gallery</span>
+
+                            </label>
+
+                            <a href="#" class="forgot-link" id="forgotPasswordBtn">
+                                Forgot Passcode?
+                            </a>
+
+                        </div>
+
+                        <!-- LOGIN BUTTON -->
+
+                        <button type="submit" class="btn-submit" id="submitBtn">
+
+                            <span>Access Gallery</span>
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </button>
+
+                        <!-- DIVIDER -->
+
+                        <div class="divider-container">
+
+                            <div class="divider-line"></div>
+
+                            <span class="divider-text">
+                                Or Instant Access
+                            </span>
+
+                            <div class="divider-line"></div>
+
+                        </div>
+
+                        <!-- GOOGLE SIGN-IN -->
+
+                        <button type="button" class="btn-google" id="googleLoginBtn">
+
+                            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+
+                                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+
+                                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+
+                                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+
+                                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+
+                            </svg>
+
+                            <span>Sign in with Google</span>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- ======================================================
+             FOOTER
+             ====================================================== -->
+
+        <footer class="portal-footer">
+
+            <div class="footer-left">
+
+                &copy; <span id="currentYear"></span>
+                BRO AND BRO Photography. All Rights Reserved.
+
+            </div>
+
+            <div class="footer-center">
+
+                "Every celebration has a story. Every photograph holds a memory. Every memory deserves to last forever."
+
+            </div>
+
+            <div class="footer-right">
+
+                <a href="#" class="footer-link" id="conciergeLink">
+                    <i class="fa-solid fa-headset"></i> Concierge
+                </a>
+
+                <span>•</span>
+
+                <a href="#" class="footer-link">
+                    Privacy
+                </a>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+    <!-- ==========================================================
+         PASSWORD RECOVERY MODAL
+         ========================================================== -->
+
+    <div class="modal-overlay" id="helpModal">
+
+        <div class="modal-card">
+
+            <button
+                class="modal-close"
+                id="modalCloseBtn"
+                aria-label="Close"
+            >
+                &times;
+            </button>
+
+            <div style="text-align:center; margin-bottom:18px;">
+
+                <i
+                    class="fa-solid fa-key"
+                    style="font-size:2rem; color:var(--color-gold-bright);"
+                ></i>
+
+                <h3 style="
+                    font-family:var(--font-cinzel);
+                    font-size:1.4rem;
+                    margin-top:8px;
+                    color:#A17A43;
+                    font-weight:700;
+                ">
+                    Reset Gallery Passcode
+                </h3>
+
+            </div>
+
+            <p style="
+                font-size:0.88rem;
+                color:var(--color-text-secondary);
+                line-height:1.5;
+                margin-bottom:18px;
+                text-align:center;
+            ">
+                Enter your registered Email or Client Reference ID below to receive secure access.
+            </p>
+
+            <div class="form-group" style="margin-bottom:18px;">
+
+                <input
+                    type="text"
+                    id="resetEmail"
+                    class="form-input"
+                    style="padding-left:14px;"
+                    placeholder="Registered Email or Client ID"
+                >
+
+            </div>
+
+            <button class="btn-submit" id="sendResetBtn">
+                Send Recovery Link
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ==========================================================
+         TOAST NOTIFICATION
+         ========================================================== -->
+
+    <div class="toast-notification" id="toastNotification">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastText">
+            Action completed successfully.
+        </span>
+
+    </div>
+
+    <!-- ==========================================================
+         JAVASCRIPT CONTROLLERS
+         ========================================================== -->
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            /* ==================================================
+               1. CURRENT YEAR
+               ================================================== */
+
+            document.getElementById('currentYear').textContent =
+                new Date().getFullYear();
+
+
+            /* ==================================================
+               2. FALLING ROSE PETALS ANIMATION
+               ================================================== */
+
+            const canvas = document.getElementById('petalCanvas');
+            const ctx = canvas.getContext('2d');
+
+            let petals = [];
+
+            let animationFrameId = null;
+
+            function resizeCanvas() {
+
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+
+            }
+
+            resizeCanvas();
+
+            window.addEventListener('resize', resizeCanvas);
+
+
+            class Petal {
+
+                constructor() {
+                    this.reset();
+                }
+
+                reset() {
+
+                    this.x = Math.random() * canvas.width;
+                    this.y = -20;
+
+                    this.size = Math.random() * 8 + 4;
+
+                    this.speedY = Math.random() * 0.8 + 0.3;
+
+                    this.speedX = (Math.random() - 0.5) * 0.5;
+
+                    this.rotation = Math.random() * 360;
+
+                    this.rotSpeed = (Math.random() - 0.5) * 1.5;
+
+                    this.opacity = Math.random() * 0.5 + 0.2;
+
+                }
+
+                update() {
+
+                    this.y += this.speedY;
+
+                    this.x += this.speedX +
+                        Math.sin(this.y * 0.02) * 0.3;
+
+                    this.rotation += this.rotSpeed;
+
+                    if (this.y > canvas.height + 20) {
+                        this.reset();
+                    }
+
+                }
+
+                draw() {
+
+                    ctx.save();
+
+                    ctx.translate(this.x, this.y);
+
+                    ctx.rotate((this.rotation * Math.PI) / 180);
+
+                    ctx.fillStyle =
+                        `rgba(185, 120, 104, ${this.opacity})`;
+
+                    ctx.beginPath();
+
+                    ctx.ellipse(
+                        0,
+                        0,
+                        this.size,
+                        this.size * 0.6,
+                        0,
+                        0,
+                        Math.PI * 2
+                    );
+
+                    ctx.fill();
+
+                    ctx.restore();
+
+                }
+
+            }
+
+
+            const prefersReducedMotion =
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (!prefersReducedMotion) {
+
+                const petalCount = Math.min(
+                    Math.floor(window.innerWidth / 35),
+                    35
+                );
+
+                for (let i = 0; i < petalCount; i++) {
+                    petals.push(new Petal());
+                }
+
+                function animatePetals() {
+
+                    ctx.clearRect(
+                        0,
+                        0,
+                        canvas.width,
+                        canvas.height
+                    );
+
+                    petals.forEach(p => {
+                        p.update();
+                        p.draw();
+                    });
+
+                    animationFrameId =
+                        requestAnimationFrame(animatePetals);
+
+                }
+
+                animatePetals();
+
+            }
+
+
+            /* ==================================================
+               3. TOAST NOTIFICATION
+               ================================================== */
+
+            let toastTimer;
+
+            function showToast(message, isError = false) {
+
+                const toast =
+                    document.getElementById('toastNotification');
+
+                const toastText =
+                    document.getElementById('toastText');
+
+                const toastIcon =
+                    toast.querySelector('i');
+
+                toastText.textContent = message;
+
+                toastIcon.className = isError
+                    ? 'fa-solid fa-circle-exclamation'
+                    : 'fa-solid fa-circle-check';
+
+                toast.classList.add('show');
+
+                clearTimeout(toastTimer);
+
+                toastTimer = setTimeout(() => {
+
+                    toast.classList.remove('show');
+
+                }, 4000);
+
+            }
+
+
+            /* ==================================================
+               4. PHOTO COLLAGE INTERACTION
+               ================================================== */
+
+            document.querySelectorAll('.photo-card').forEach(card => {
+
+                card.addEventListener('click', () => {
+
+                    const label =
+                        card.querySelector(
+                            '.photo-card-caption span'
+                        )?.textContent || 'Memory';
+
+                    showToast(
+                        `Viewing gallery collection: ${label}`
+                    );
+
+                });
+
+            });
+
+
+            /* ==================================================
+               5. PASSWORD VISIBILITY TOGGLE
+               ================================================== */
+
+            const passwordInput =
+                document.getElementById('password');
+
+            const togglePasswordBtn =
+                document.getElementById('togglePasswordBtn');
+
+            const togglePasswordIcon =
+                document.getElementById('togglePasswordIcon');
+
+
+            togglePasswordBtn.addEventListener('click', () => {
+
+                const isPassword =
+                    passwordInput.getAttribute('type') === 'password';
+
+                passwordInput.setAttribute(
+                    'type',
+                    isPassword ? 'text' : 'password'
+                );
+
+                togglePasswordIcon.className = isPassword
+                    ? 'fa-regular fa-eye-slash'
+                    : 'fa-regular fa-eye';
+
+            });
+
+
+            /* ==================================================
+               6. LOGIN FORM VALIDATION
+               ================================================== */
+
+            const loginForm =
+                document.getElementById('loginForm');
+
+            const clientIdInput =
+                document.getElementById('clientId');
+
+            const emailError =
+                document.getElementById('emailError');
+
+            const passwordError =
+                document.getElementById('passwordError');
+
+            const submitBtn =
+                document.getElementById('submitBtn');
+
+
+            loginForm.addEventListener('submit', (e) => {
+
+                e.preventDefault();
+
+                let isValid = true;
+
+
+                /* Client ID Validation */
+
+                if (
+                    !clientIdInput.value.trim() ||
+                    clientIdInput.value.trim().length < 3
+                ) {
+
+                    clientIdInput.classList.add('error');
+
+                    emailError.style.display = 'block';
+
+                    isValid = false;
+
+                } else {
+
+                    clientIdInput.classList.remove('error');
+
+                    emailError.style.display = 'none';
+
+                }
+
+
+                /* Password Validation */
+
+                if (
+                    !passwordInput.value ||
+                    passwordInput.value.length < 6
+                ) {
+
+                    passwordInput.classList.add('error');
+
+                    passwordError.style.display = 'block';
+
+                    isValid = false;
+
+                } else {
+
+                    passwordInput.classList.remove('error');
+
+                    passwordError.style.display = 'none';
+
+                }
+
+
+                /* Demonstration Authentication Hook */
+
+                if (isValid) {
+
+                    submitBtn.disabled = true;
+
+                    submitBtn.innerHTML = `
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                        <span>Unlocking Gallery...</span>
+                    `;
+
+
+                    setTimeout(() => {
+
+                        submitBtn.disabled = false;
+
+                        submitBtn.innerHTML = `
+                            <span>Access Gallery</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        `;
+
+                        showToast(
+                            `Welcome back! Loading private collection for ${clientIdInput.value.split('@')[0]}...`
+                        );
+
+                    }, 1500);
+
+                }
+
+            });
+
+
+            /* ==================================================
+               7. LIVE FORM VALIDATION
+               ================================================== */
+
+            clientIdInput.addEventListener('input', () => {
+
+                if (clientIdInput.value.trim().length >= 3) {
+
+                    clientIdInput.classList.remove('error');
+
+                    emailError.style.display = 'none';
+
+                }
+
+            });
+
+
+            passwordInput.addEventListener('input', () => {
+
+                if (passwordInput.value.length >= 6) {
+
+                    passwordInput.classList.remove('error');
+
+                    passwordError.style.display = 'none';
+
+                }
+
+            });
+
+
+            /* ==================================================
+               8. PASSWORD RECOVERY MODAL
+               ================================================== */
+
+            const helpModal =
+                document.getElementById('helpModal');
+
+            const forgotPasswordBtn =
+                document.getElementById('forgotPasswordBtn');
+
+            const conciergeLink =
+                document.getElementById('conciergeLink');
+
+            const modalCloseBtn =
+                document.getElementById('modalCloseBtn');
+
+            const sendResetBtn =
+                document.getElementById('sendResetBtn');
+
+            const googleLoginBtn =
+                document.getElementById('googleLoginBtn');
+
+
+            function openModal() {
+
+                helpModal.classList.add('active');
+
+            }
+
+            function closeModal() {
+
+                helpModal.classList.remove('active');
+
+            }
+
+
+            forgotPasswordBtn.addEventListener('click', (e) => {
+
+                e.preventDefault();
+
+                openModal();
+
+            });
+
+
+            conciergeLink.addEventListener('click', (e) => {
+
+                e.preventDefault();
+
+                openModal();
+
+            });
+
+
+            modalCloseBtn.addEventListener('click', closeModal);
+
+
+            helpModal.addEventListener('click', (e) => {
+
+                if (e.target === helpModal) {
+                    closeModal();
+                }
+
+            });
+
+
+            /* Close modal with Escape key */
+
+            document.addEventListener('keydown', (e) => {
+
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+
+            });
+
+
+            /* ==================================================
+               9. PASSWORD RECOVERY SUBMISSION
+               ================================================== */
+
+            sendResetBtn.addEventListener('click', () => {
+
+                const resetInput =
+                    document.getElementById('resetEmail');
+
+                if (resetInput.value.trim().length > 3) {
+
+                    closeModal();
+
+                    showToast(
+                        `Recovery passcode dispatched to ${resetInput.value.trim()}`
+                    );
+
+                    resetInput.value = '';
+
+                } else {
+
+                    resetInput.style.borderColor = '#C65F57';
+
+                    resetInput.focus();
+
+                }
+
+            });
+
+
+            /* ==================================================
+               10. GOOGLE SIGN-IN PLACEHOLDER
+               ================================================== */
+
+            googleLoginBtn.addEventListener('click', () => {
+
+                showToast(
+                    'Connecting to Google Authentication...'
+                );
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
